@@ -1,0 +1,2773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSchemaModel FileFormatVersion="1.2" SchemaVersion="2.9" DspName="Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider" CollationLcid="1033" CollationCaseSensitive="False" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+	<Header>
+		<CustomData Category="AnsiNulls">
+			<Metadata Name="AnsiNulls" Value="True" />
+		</CustomData>
+		<CustomData Category="QuotedIdentifier">
+			<Metadata Name="QuotedIdentifier" Value="True" />
+		</CustomData>
+		<CustomData Category="CompatibilityMode">
+			<Metadata Name="CompatibilityMode" Value="160" />
+		</CustomData>
+		<CustomData Category="Reference" Type="Assembly">
+			<Metadata Name="LogicalName" Value="LoanBookDB.dll" />
+			<Metadata Name="FileName" Value="D:\PERSONAL\LOANBOOK\LOANBOOKDB\OBJ\RELEASE\LOANBOOKDB.DLL" />
+			<Metadata Name="AssemblyName" Value="LoanBookDB" />
+			<Metadata Name="PermissionSet" Value="SAFE" />
+			<Metadata Name="Owner" Value="" />
+			<Metadata Name="GenerateSqlClrDdl" Value="True" />
+			<Metadata Name="IsVisible" Value="True" />
+			<Metadata Name="IsModelAware" Value="True" />
+			<Metadata Name="SkipCreationIfEmpty" Value="True" />
+			<Metadata Name="AssemblySymbolsName" Value="D:\Personal\LoanBook\LoanBookDB\obj\Release\LoanBookDB.pdb" />
+		</CustomData>
+		<CustomData Category="SqlCmdVariables" Type="SqlCmdVariable" />
+	</Header>
+	<Model>
+		<Element Type="SqlDatabaseOptions">
+			<Property Name="Collation" Value="SQL_Latin1_General_CP1_CI_AS" />
+			<Property Name="IsAnsiNullDefaultOn" Value="True" />
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Property Name="IsAnsiWarningsOn" Value="True" />
+			<Property Name="IsArithAbortOn" Value="True" />
+			<Property Name="IsConcatNullYieldsNullOn" Value="True" />
+			<Property Name="IsTornPageProtectionOn" Value="False" />
+			<Property Name="IsFullTextEnabled" Value="True" />
+			<Property Name="PageVerifyMode" Value="3" />
+			<Property Name="DefaultLanguage" Value="" />
+			<Property Name="DefaultFullTextLanguage" Value="" />
+			<Property Name="QueryStoreStaleQueryThreshold" Value="367" />
+			<Relationship Name="DefaultFilegroup">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[PRIMARY]" />
+				</Entry>
+			</Relationship>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[AddCustomer]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM Customer WHERE NIC = @NIC)
+    BEGIN
+        RAISERROR('Customer with this NIC already exists.', 16, 1);
+        RETURN;
+    END
+
+    INSERT INTO Customer
+        (CustomerName, FirstName, LastName, NIC, Address, Area, PhoneNumber1, PhoneNumber2, Email)
+    VALUES
+        (@CustomerName, @FirstName, @LastName, @NIC, @Address, @Area, @PhoneNumber1, @PhoneNumber2, @Email);
+
+    SELECT SCOPE_IDENTITY() AS NewCustomerId;
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[NIC]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@NIC]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[FirstName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[LastName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[NIC]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Address]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Area]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber1]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber2]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Email]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@CustomerName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@FirstName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@LastName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@Address]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@Area]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@PhoneNumber1]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@PhoneNumber2]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddCustomer].[@Email]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@CustomerName]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="200" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@FirstName]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@LastName]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@NIC]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@Address]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="300" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@Area]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@PhoneNumber1]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@PhoneNumber2]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddCustomer].[@Email]">
+						<Property Name="DefaultExpressionScript">
+							<Value><![CDATA[NULL]]></Value>
+						</Property>
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="150" />
+				<Property Name="Length" Value="996" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;-- ================================================&#xD;&#xA;-- 8. Stored Procedure: Add New Customer&#xD;&#xA;-- ================================================&#xD;&#xA;CREATE PROCEDURE [dbo].[AddCustomer]&#xD;&#xA;    @CustomerName NVARCHAR(200),&#xD;&#xA;    @FirstName NVARCHAR(100) = NULL,&#xD;&#xA;    @LastName NVARCHAR(100) = NULL,&#xD;&#xA;    @NIC NVARCHAR(20),&#xD;&#xA;    @Address NVARCHAR(300) = NULL,&#xD;&#xA;    @Area NVARCHAR(100) = NULL,&#xD;&#xA;    @PhoneNumber1 NVARCHAR(20),&#xD;&#xA;    @PhoneNumber2 NVARCHAR(20) = NULL,&#xD;&#xA;    @Email NVARCHAR(100) = NULL&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[AddLoanWithInstallments]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @LoanId INT;
+	DECLARE @TotalAmount DECIMAL(18,2);
+	DECLARE @Interval INT;
+	DECLARE @NoOfMonths INT
+
+	IF @LoanType = 'Daily'
+	BEGIN
+		SET @NoOfMonths = @Installments / 30
+	END
+	ELSE IF  @LoanType = 'Weekly'
+	BEGIN
+		SET @NoOfMonths = @Installments / 4
+	END
+	ELSE
+	BEGIN
+		SET @NoOfMonths = @Installments
+	END
+
+	SET @TotalAmount = @LoanAmount + (@LoanAmount * @InterestRate * @NoOfMonths / 100);
+
+	SET @Interval =
+        CASE 
+            WHEN @LoanType = 'Daily' THEN 1
+            WHEN @LoanType = 'Weekly' THEN 7
+            WHEN @LoanType = 'Monthly' THEN 30
+            ELSE 1
+        END;
+
+   INSERT INTO Loan (
+        CustomerId, 
+        LoanAmount, 
+        InterestRate,
+        TotalAmount,
+        LoanDate, 
+        LoanType,
+        Installments, 
+        RemainingAmount, 
+        RemainingInstallments
+    )
+    VALUES (
+        @CustomerId, 
+        @LoanAmount, 
+        @InterestRate,
+        @TotalAmount,
+        @LoanDate, 
+        @LoanType,
+        @Installments, 
+        @TotalAmount, 
+        @Installments
+    );
+
+    SET @LoanId = SCOPE_IDENTITY();
+
+    -- Create installment records
+    DECLARE @i INT = 1;
+    WHILE @i <= @Installments
+    BEGIN
+        INSERT INTO [Collection] (LoanId, InstallmentNumber, DueDate, Amount, IsPaid)
+        VALUES (
+            @LoanId, 
+            @i, 
+            DATEADD(DAY, @Interval * (@i - 1), @LoanDate), 
+            @InstallmentAmount,
+            0
+        );
+
+        SET @i += 1;
+    END
+
+	SELECT @LoanId
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@Installments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@LoanAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@InterestRate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[InterestRate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[TotalAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Installments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingInstallments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@LoanDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[InstallmentNumber]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[AddLoanWithInstallments].[@InstallmentAmount]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@CustomerId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@LoanAmount]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@LoanDate]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@Installments]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@InstallmentAmount]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@InterestRate]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="5" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[AddLoanWithInstallments].[@LoanType]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="1845" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[AddLoanWithInstallments]&#xD;&#xA;    @CustomerId INT,&#xD;&#xA;    @LoanAmount DECIMAL(18,2),&#xD;&#xA;    @LoanDate DATE,&#xD;&#xA;    @Installments INT,&#xD;&#xA;&#x9;@InstallmentAmount DECIMAL(18,2),&#xD;&#xA;&#x9;@InterestRate DECIMAL(5,2),&#xD;&#xA;&#x9;@LoanType VARCHAR(20) &#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlTable" Name="[dbo].[Collection]">
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="Columns">
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[CollectionId]">
+						<Property Name="IsNullable" Value="False" />
+						<Property Name="IsIdentity" Value="True" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[LoanId]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[InstallmentNumber]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[DueDate]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[Amount]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[CollectedDate]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[CollectedAmount]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[IsPaid]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[bit]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+						<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="3" />
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[CollectedBy]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Collection].[NotPaid]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[bit]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="4" />
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="5" />
+		</Element>
+		<Element Type="SqlTable" Name="[dbo].[Customer]">
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="Columns">
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[CustomerId]">
+						<Property Name="IsNullable" Value="False" />
+						<Property Name="IsIdentity" Value="True" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[CustomerName]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="200" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[FirstName]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[LastName]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[NIC]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[Address]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="300" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[Area]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[PhoneNumber1]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[PhoneNumber2]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[Email]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Customer].[CreatedDate]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[datetime]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+						<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="6" />
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="7" />
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="8" />
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[DeleteCustomer]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	--Delete all collection records of the customer
+	DELETE C
+	FROM 
+		dbo.Loan L
+		INNER JOIN dbo.[Collection] C ON L.LoanId = C.LoanId
+	WHERE 
+		L.CustomerId = @CustomerId
+
+	--Delete all loan records of the customer
+	DELETE FROM
+		dbo.Loan
+	WHERE
+		CustomerId = @CustomerId
+
+	--Delete customer record
+    DELETE FROM
+		dbo.Customer
+	WHERE
+		CustomerId = @CustomerId
+
+END]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[DeleteCustomer].[@CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[DeleteCustomer].[@CustomerId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="464" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[DeleteCustomer]&#xD;&#xA;    @CustomerId INT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[DeleteLoan]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	--Delete all collection records of the loan
+	DELETE C
+	FROM 
+		dbo.Loan L
+		INNER JOIN dbo.[Collection] C ON L.LoanId = C.LoanId
+	WHERE 
+		L.LoanId = @LoanId
+
+	--Delete loan
+	DELETE FROM
+		dbo.Loan
+	WHERE
+		LoanId = @LoanId
+
+END]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[DeleteLoan].[@LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[DeleteLoan].[@LoanId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="310" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[DeleteLoan]&#xD;&#xA;    @LoanId INT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlDefaultConstraint" Name="[dbo].[DF_Collection_IsPaid]">
+			<Property Name="DefaultExpressionScript">
+				<Value><![CDATA[(0)]]></Value>
+			</Property>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForColumn">
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="3" />
+		</Element>
+		<Element Type="SqlDefaultConstraint" Name="[dbo].[DF_Customer_CreatedDate]">
+			<Property Name="DefaultExpressionScript">
+				<Value><![CDATA[(GETDATE())]]></Value>
+			</Property>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForColumn">
+				<Entry>
+					<References Name="[dbo].[Customer].[CreatedDate]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="6" />
+		</Element>
+		<Element Type="SqlDefaultConstraint" Name="[dbo].[DF_Loan_LoanDate]">
+			<Property Name="DefaultExpressionScript">
+				<Value><![CDATA[(GETDATE())]]></Value>
+			</Property>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForColumn">
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanDate]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="9" />
+		</Element>
+		<Element Type="SqlDefaultConstraint" Name="[dbo].[DF_Loan_Status]">
+			<Property Name="DefaultExpressionScript">
+				<Value><![CDATA[('Active')]]></Value>
+			</Property>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForColumn">
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="10" />
+		</Element>
+		<Element Type="SqlForeignKeyConstraint" Name="[dbo].[FK_Collection_Loan]">
+			<Property Name="OnUpdateAction" Value="1" />
+			<Property Name="OnDeleteAction" Value="1" />
+			<Relationship Name="Columns">
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForeignColumns">
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForeignTable">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="5" />
+		</Element>
+		<Element Type="SqlForeignKeyConstraint" Name="[dbo].[FK_Loan_Customer]">
+			<Property Name="OnUpdateAction" Value="1" />
+			<Property Name="OnDeleteAction" Value="1" />
+			<Relationship Name="Columns">
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForeignColumns">
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="ForeignTable">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="11" />
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetAllCustomers]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	SELECT 
+		c.CustomerId, 
+		CustomerName, 
+		NIC, 
+		Area, 
+		PhoneNumber1,
+		PhoneNumber2,
+		Email,
+		SUM(l.TotalAmount) AS TotalLoanAmount,
+		SUM(l.RemainingAmount) AS RemainingAmount,
+		SUM(col.Amount - ISNULL(col.CollectedAmount, 0)) AS ArrearsAmount
+	FROM 
+		dbo.Customer c
+		LEFT JOIN Loan l on l.CustomerId = c.CustomerId
+		LEFT JOIN [Collection] col on col.LoanId = l.LoanId AND (ISNULL(col.NotPaid,0) = 1 OR col.Amount > col.CollectedAmount)
+	GROUP BY
+		c.CustomerId, 
+		CustomerName, 
+		NIC, 
+		Area, 
+		PhoneNumber1,
+		PhoneNumber2,
+		Email
+	ORDER BY
+		c.CustomerId
+END]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[NIC]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Area]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber1]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber2]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Email]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[TotalAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="660" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetAllCustomers]&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetDailyLoanDetails]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	SELECT 
+		i.CollectionId,
+		l.LoanId,
+		c.CustomerName,
+		i.InstallmentNumber, 
+		i.Amount, 
+		CollectedAmount, 
+		CollectedDate, 
+		CollectedBy,
+		IsPaid, 
+		NotPaid
+	FROM
+		dbo.[Collection] i
+		INNER JOIN dbo.[Loan] l ON l.LoanId = i.LoanId
+		INNER JOIN dbo.[Customer] c ON l.CustomerId = c.CustomerId
+	WHERE
+		i.DueDate = @Date
+		AND ISNULL(L.[Status],'') = 'Active'
+	ORDER BY
+		l.LoanId
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[InstallmentNumber]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedBy]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[GetDailyLoanDetails].[@Date]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetDailyLoanDetails].[@Date]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="491" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetDailyLoanDetails]&#xD;&#xA;    @Date DATE&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetExcelReportData]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	SELECT 
+		L.LoanId,
+		L.LoanAmount,
+		L.TotalAmount,
+		L.RemainingAmount,
+		L.Installments,
+		L.RemainingInstallments,
+		L.LoanDate,
+		L.LoanType,
+		C.CustomerName,
+		C.PhoneNumber1,
+		C.PhoneNumber2,
+		C.[Address],
+		C.NIC
+	FROM
+		dbo.Loan L
+		INNER JOIN dbo.Customer C ON L.CustomerId = C.CustomerId
+	WHERE
+		ISNULL(L.Status,'') = 'Active'
+END]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[TotalAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Installments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingInstallments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[CustomerName]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber1]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[PhoneNumber2]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[Address]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Customer].[NIC]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="423" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetExcelReportData]&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetLoanInstallments]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	SELECT 
+		CollectionId,
+		LoanId,
+		InstallmentNumber, 
+		DueDate, 
+		Amount, 
+		CollectedAmount, 
+		CollectedDate, 
+		CollectedBy,
+		IsPaid, 
+		NotPaid
+	FROM
+		dbo.[Collection]
+	WHERE
+		LoanId = @LoanId
+	ORDER BY
+		CollectionId
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[InstallmentNumber]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedBy]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[GetLoanInstallments].[@LoanId]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetLoanInstallments].[@LoanId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="327" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetLoanInstallments]&#xD;&#xA;    @LoanId INT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetLoansByCustomer]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	SELECT 
+		l.LoanId, 
+		LoanAmount, 
+		TotalAmount,
+		LoanDate, 
+		Installments, 
+		RemainingAmount, 
+		RemainingInstallments,
+		SUM(col.Amount - ISNULL(col.CollectedAmount, 0)) AS Arrears,
+		LoanType
+	FROM
+		dbo.Loan l
+		LEFT JOIN [Collection] col on col.LoanId = l.LoanId AND (ISNULL(col.NotPaid,0) = 1 OR col.Amount > col.CollectedAmount)
+	WHERE
+		CustomerId = @CustomerId
+		AND ISNULL([Status],'') = 'Active'
+		AND ISNULL(IsDeleted,0) = 0
+	GROUP BY
+		l.LoanId, 
+		LoanAmount, 
+		TotalAmount,
+		LoanDate, 
+		Installments, 
+		RemainingAmount, 
+		RemainingInstallments,
+		LoanType
+	ORDER BY
+		l.LoanId
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[TotalAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Installments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingInstallments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[GetLoansByCustomer].[@CustomerId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[IsDeleted]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetLoansByCustomer].[@CustomerId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="714" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetLoansByCustomer]&#xD;&#xA;    @CustomerId INT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[GetReportData]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+	IF @Filter = 'Yearly'
+	BEGIN
+		SELECT
+			-- Grouping key based on filter
+			YEAR(l.LoanDate) AS [Year], 
+			COUNT(DISTINCT l.LoanId) AS NumberOfLoans,
+			SUM(l.LoanAmount) AS TotalLoanAmount,
+			SUM(l.TotalAmount - l.LoanAmount) AS TotalInterestAmount,
+			SUM(l.TotalAmount) AS TotalAmount,
+			SUM(ISNULL(l.TotalAmount, 0) - ISNULL(l.RemainingAmount, 0)) AS TotalCollectedAmount,
+			SUM(l.RemainingAmount) AS TotalRemainingAmount
+		FROM 
+			dbo.Loan l
+		WHERE 
+			l.LoanDate BETWEEN @StartDate AND @EndDate
+			AND ISNULL(l.Status,'') = 'Active'
+		GROUP BY
+			YEAR(l.LoanDate)
+		ORDER BY
+			YEAR(l.LoanDate)
+	END
+	ELSE IF @Filter = 'Monthly'
+	BEGIN
+		SELECT
+			-- Grouping key based on filter
+			DATENAME(MONTH, l.LoanDate) AS [Month], 
+			COUNT(DISTINCT l.LoanId) AS NumberOfLoans,
+			SUM(l.LoanAmount) AS TotalLoanAmount,
+			SUM(l.TotalAmount - l.LoanAmount) AS TotalInterestAmount,
+			SUM(l.TotalAmount) AS TotalAmount,
+			SUM(ISNULL(l.TotalAmount, 0) - ISNULL(l.RemainingAmount, 0)) AS TotalCollectedAmount,
+			SUM(l.RemainingAmount) AS TotalRemainingAmount
+		FROM 
+			dbo.Loan l
+		WHERE 
+			l.LoanDate BETWEEN @StartDate AND @EndDate
+			AND ISNULL(l.Status,'') = 'Active'
+		GROUP BY
+			DATENAME(MONTH, l.LoanDate)
+		ORDER BY
+			DATENAME(MONTH, l.LoanDate)
+	END
+	ELSE IF @Filter = 'Weekly'
+	BEGIN
+		SELECT
+			-- Grouping key based on filter
+			CAST(DATEADD(WEEK, DATEDIFF(WEEK, 0, l.LoanDate), 0) AS DATE) AS WeekStartDate, 
+			COUNT(DISTINCT l.LoanId) AS NumberOfLoans,
+			SUM(l.LoanAmount) AS TotalLoanAmount,
+			SUM(l.TotalAmount - l.LoanAmount) AS TotalInterestAmount,
+			SUM(l.TotalAmount) AS TotalAmount,
+			SUM(ISNULL(l.TotalAmount, 0) - ISNULL(l.RemainingAmount, 0)) AS TotalCollectedAmount,
+			SUM(l.RemainingAmount) AS TotalRemainingAmount
+		FROM 
+			dbo.Loan l
+		WHERE 
+			l.LoanDate BETWEEN @StartDate AND @EndDate
+			AND ISNULL(l.Status,'') = 'Active'
+		GROUP BY
+			CAST(DATEADD(WEEK, DATEDIFF(WEEK, 0, l.LoanDate), 0) AS DATE)
+		ORDER BY
+			CAST(DATEADD(WEEK, DATEDIFF(WEEK, 0, l.LoanDate), 0) AS DATE)
+	END
+	ELSE
+	BEGIN
+		SELECT
+			-- Grouping key based on filter
+			CAST(l.LoanDate AS DATE) AS Date, 
+			COUNT(DISTINCT l.LoanId) AS NumberOfLoans,
+			SUM(l.LoanAmount) AS TotalLoanAmount,
+			SUM(l.TotalAmount - l.LoanAmount) AS TotalInterestAmount,
+			SUM(l.TotalAmount) AS TotalAmount,
+			SUM(ISNULL(l.TotalAmount, 0) - ISNULL(l.RemainingAmount, 0)) AS TotalCollectedAmount,
+			SUM(l.RemainingAmount) AS TotalRemainingAmount
+		FROM 
+			dbo.Loan l
+		WHERE 
+			l.LoanDate BETWEEN @StartDate AND @EndDate
+			AND ISNULL(l.Status,'') = 'Active'
+		GROUP BY
+			CAST(l.LoanDate AS DATE)
+		ORDER BY
+			CAST(l.LoanDate AS DATE)
+	END
+END]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References Name="[dbo].[GetReportData].[@Filter]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[TotalAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[GetReportData].[@StartDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[GetReportData].[@EndDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetReportData].[@Filter]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="50" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetReportData].[@StartDate]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[GetReportData].[@EndDate]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="2845" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[GetReportData]&#xD;&#xA;    @Filter VARCHAR(50),&#xD;&#xA;&#x9;@StartDate DATE,&#xD;&#xA;&#x9;@EndDate DATE&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlTable" Name="[dbo].[Loan]">
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="Columns">
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[LoanId]">
+						<Property Name="IsNullable" Value="False" />
+						<Property Name="IsIdentity" Value="True" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[CustomerId]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[LoanAmount]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[LoanDate]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[datetime]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+						<AttachedAnnotation Disambiguator="9" />
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[Installments]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[RemainingAmount]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[RemainingInstallments]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[Status]">
+						<Property Name="IsNullable" Value="False" />
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+						<AttachedAnnotation Disambiguator="10" />
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[TotalAmount]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[LoanType]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="20" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[varchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[InterestRate]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="5" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSimpleColumn" Name="[dbo].[Loan].[IsDeleted]">
+						<Relationship Name="TypeSpecifier">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[bit]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SqlInlineConstraintAnnotation" Disambiguator="12" />
+			<AttachedAnnotation Disambiguator="11" />
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[MarkInstallmentAsNotPaid]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN	
+
+    UPDATE dbo.[Collection]
+    SET 
+		NotPaid = @IsChecked
+	WHERE 
+		CollectionId = @CollectionId;
+	
+	DECLARE @LoandId INT
+	DECLARE @LoanType VARCHAR(20)
+	DECLARE @LoanDueDate DATE
+	DECLARE @LastInstallment INT
+
+	SELECT 
+		@LoandId = l.LoanId,
+		@LoanType = l.LoanType
+	FROM 
+		Collection c
+		INNER JOIN Loan l ON l.LoanId = c.LoanId
+	WHERE 
+		CollectionId = @CollectionId
+
+	SELECT TOP 1 
+		@LoanDueDate = CASE WHEN @LoanType = 'Daily' THEN DATEADD(DAY, 1, DueDate) 
+							WHEN @LoanType = 'Weekly' THEN DATEADD(DAY, 7, DueDate)
+							WHEN @LoanType = 'Monthly' THEN DATEADD(DAY, 30, DueDate)
+						END
+		,@LastInstallment = InstallmentNumber
+	FROM 
+		Collection 
+	WHERE
+		LoanId = @LoandId
+	ORDER BY 
+		CollectionId DESC
+    
+	INSERT INTO [Collection] (LoanId, InstallmentNumber, DueDate, Amount, IsPaid)
+	SELECT LoanId, @LastInstallment + 1, @LoanDueDate, Amount, 0
+	FROM
+		dbo.[Collection]
+	WHERE 
+		CollectionId = @CollectionId;
+
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[varchar]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsNotPaid].[@IsChecked]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsNotPaid].[@CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[InstallmentNumber]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[Amount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsNotPaid].[@CollectionId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsNotPaid].[@IsChecked]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[bit]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="4" />
+				<Property Name="Length" Value="1091" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;&#xD;&#xA;CREATE PROCEDURE [dbo].[MarkInstallmentAsNotPaid]&#xD;&#xA;    @CollectionId INT,&#xD;&#xA;&#x9;@IsChecked BIT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[MarkInstallmentAsPaid]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @LoanId INT;
+	DECLARE @DueDate DATE
+	DECLARE @LoanType VARCHAR(20)
+
+    SELECT 
+		@LoanId = C.LoanId,
+		@DueDate = DueDate,
+		@LoanType = L.LoanType
+	FROM 
+		dbo.[Collection] C
+		INNER JOIN dbo.Loan L ON C.LoanId = L.LoanId
+	WHERE 
+		CollectionId = @CollectionId;
+
+    UPDATE Collection
+    SET IsPaid = 1,
+		NotPaid = 0,
+        CollectedAmount = @CollectedAmount,
+        CollectedDate = @CollectedDate,
+        CollectedBy = @CollectedBy
+    WHERE CollectionId = @CollectionId;
+
+    -- Update loan summary
+    UPDATE Loan
+    SET RemainingAmount = RemainingAmount - @CollectedAmount,
+        RemainingInstallments = RemainingInstallments - 1
+    WHERE LoanId = @LoanId;
+
+	IF @DueDate < @CollectedDate AND @LoanType = 'Daily'
+	BEGIN
+		UPDATE c
+		SET DueDate = DATEADD(DAY, rn * 1, @CollectedDate)
+		FROM (
+			SELECT *,
+				   ROW_NUMBER() OVER (ORDER BY DueDate) AS rn
+			FROM dbo.[Collection]
+			WHERE LoanId = @LoanId
+			  AND ISNULL(IsPaid,0) = 0
+			  AND ISNULL(NotPaid,0) = 0
+		) c
+	END
+
+    -- Close loan if all installments are paid
+    IF NOT EXISTS (SELECT 1 FROM Collection WHERE LoanId = @LoanId AND IsPaid = 0)
+    BEGIN
+        UPDATE Loan SET Status = 'Closed' WHERE LoanId = @LoanId;
+    END
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[date]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[varchar]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanType]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsPaid].[@CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsPaid].[@CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsPaid].[@CollectedDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedBy]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsPaid].[@CollectedBy]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingInstallments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[NotPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[DueDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsPaid].[@CollectionId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsPaid].[@CollectedAmount]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Scale" Value="2" />
+									<Property Name="Precision" Value="18" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[decimal]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsPaid].[@CollectedDate]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[date]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsPaid].[@CollectedBy]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Property Name="Length" Value="100" />
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[nvarchar]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="1472" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[MarkInstallmentAsPaid]&#xD;&#xA;    @CollectionId INT,&#xD;&#xA;    @CollectedAmount DECIMAL(18,2),&#xD;&#xA;&#x9;@CollectedDate DATE,&#xD;&#xA;    @CollectedBy NVARCHAR(100)&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlProcedure" Name="[dbo].[MarkInstallmentAsUnPaid]">
+			<Property Name="BodyScript">
+				<Value><![CDATA[
+BEGIN	
+
+	DECLARE @LoanId INT;
+	DECLARE @CollectedAmount DECIMAL
+	declare @IsPaid BIT
+
+    SELECT 
+		@LoanId = LoanId,
+		@CollectedAmount = CollectedAmount,
+		@IsPaid = IsPaid
+	FROM 
+		dbo.[Collection] 
+	WHERE 
+		CollectionId = @CollectionId;
+
+	IF ISNULL(@IsPaid,0) = 0
+	BEGIN
+		RETURN
+	END
+
+    UPDATE dbo.[Collection]
+    SET 
+		IsPaid = 0,
+        CollectedAmount = NULL,
+        CollectedDate = NULL,
+        CollectedBy = NULL    
+	WHERE 
+		CollectionId = @CollectionId;
+
+    -- Update loan summary
+    UPDATE Loan
+    SET 
+		RemainingAmount = RemainingAmount + @CollectedAmount,
+        RemainingInstallments = RemainingInstallments + 1
+    WHERE 
+		LoanId = @LoanId;
+	
+	-- Open loan if all installments are not paid
+    IF EXISTS (SELECT 1 FROM Collection WHERE LoanId = @LoanId AND IsPaid = 0)
+    BEGIN
+        UPDATE Loan SET Status = 'Active' WHERE LoanId = @LoanId;
+    END
+END;]]></Value>
+			</Property>
+			<Property Name="IsAnsiNullsOn" Value="True" />
+			<Relationship Name="BodyDependencies">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[int]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[decimal]" />
+				</Entry>
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[bit]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[MarkInstallmentAsUnPaid].[@CollectionId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedDate]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[CollectedBy]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingAmount]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[RemainingInstallments]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[LoanId]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Collection].[IsPaid]" />
+				</Entry>
+				<Entry>
+					<References Name="[dbo].[Loan].[Status]" />
+				</Entry>
+			</Relationship>
+			<Relationship Name="Parameters">
+				<Entry>
+					<Element Type="SqlSubroutineParameter" Name="[dbo].[MarkInstallmentAsUnPaid].[@CollectionId]">
+						<Relationship Name="Type">
+							<Entry>
+								<Element Type="SqlTypeSpecifier">
+									<Relationship Name="Type">
+										<Entry>
+											<References ExternalSource="BuiltIns" Name="[int]" />
+										</Entry>
+									</Relationship>
+								</Element>
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="Schema">
+				<Entry>
+					<References ExternalSource="BuiltIns" Name="[dbo]" />
+				</Entry>
+			</Relationship>
+			<Annotation Type="SysCommentsObjectAnnotation">
+				<Property Name="CreateOffset" Value="2" />
+				<Property Name="Length" Value="1010" />
+				<Property Name="StartLine" Value="1" />
+				<Property Name="StartColumn" Value="1" />
+				<Property Name="HeaderContents" Value="&#xD;&#xA;CREATE PROCEDURE [dbo].[MarkInstallmentAsUnPaid]&#xD;&#xA;    @CollectionId INT&#xD;&#xA;AS" />
+			</Annotation>
+		</Element>
+		<Element Type="SqlPrimaryKeyConstraint" Name="[dbo].[PK_Collection]">
+			<Relationship Name="ColumnSpecifications">
+				<Entry>
+					<Element Type="SqlIndexedColumnSpecification">
+						<Relationship Name="Column">
+							<Entry>
+								<References Name="[dbo].[Collection].[CollectionId]" />
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Collection]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="4" />
+		</Element>
+		<Element Type="SqlPrimaryKeyConstraint" Name="[dbo].[PK_Customer]">
+			<Relationship Name="ColumnSpecifications">
+				<Entry>
+					<Element Type="SqlIndexedColumnSpecification">
+						<Relationship Name="Column">
+							<Entry>
+								<References Name="[dbo].[Customer].[CustomerId]" />
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="7" />
+		</Element>
+		<Element Type="SqlPrimaryKeyConstraint" Name="[dbo].[PK_Loan]">
+			<Relationship Name="ColumnSpecifications">
+				<Entry>
+					<Element Type="SqlIndexedColumnSpecification">
+						<Relationship Name="Column">
+							<Entry>
+								<References Name="[dbo].[Loan].[LoanId]" />
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Loan]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="12" />
+		</Element>
+		<Element Type="SqlUniqueConstraint" Name="[dbo].[UQ_Customer_NIC]">
+			<Relationship Name="ColumnSpecifications">
+				<Entry>
+					<Element Type="SqlIndexedColumnSpecification">
+						<Relationship Name="Column">
+							<Entry>
+								<References Name="[dbo].[Customer].[NIC]" />
+							</Entry>
+						</Relationship>
+					</Element>
+				</Entry>
+			</Relationship>
+			<Relationship Name="DefiningTable">
+				<Entry>
+					<References Name="[dbo].[Customer]" />
+				</Entry>
+			</Relationship>
+			<AttachedAnnotation Disambiguator="8" />
+		</Element>
+	</Model>
+</DataSchemaModel>

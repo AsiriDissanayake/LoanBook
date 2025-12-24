@@ -1,0 +1,10 @@
+D:\Personal\LoanBook\LoanBookDB\bin\Release\LoanBookDB.dacpac
+D:\Personal\LoanBook\LoanBookDB\bin\Release\LoanBookDB.dll
+D:\Personal\LoanBook\LoanBookDB\bin\Release\LoanBookDB.pdb
+D:\Personal\LoanBook\LoanBookDB\obj\Release\LoanBookDB.sqlproj.AssemblyReference.cache
+D:\Personal\LoanBook\LoanBookDB\obj\Release\Model.xml
+D:\Personal\LoanBook\LoanBookDB\obj\Release\refactor.xml
+D:\Personal\LoanBook\LoanBookDB\obj\Release\postdeploy.sql
+D:\Personal\LoanBook\LoanBookDB\obj\Release\predeploy.sql
+D:\Personal\LoanBook\LoanBookDB\obj\Release\LoanBookDB.dll
+D:\Personal\LoanBook\LoanBookDB\obj\Release\LoanBookDB.pdb
